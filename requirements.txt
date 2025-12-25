@@ -1,0 +1,16 @@
+pandas>=1.5
+numpy>=1.24
+pyarrow
+faker
+scikit-learn
+matplotlib
+seaborn
+lightgbm
+xgboost
+shap
+fastapi
+uvicorn
+streamlit
+psycopg2-binary
+pyyaml
+python-dateutil
