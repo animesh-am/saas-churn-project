@@ -1,15 +1,51 @@
+# SaaS Customer Churn Prediction (End-to-End)
 
-# SaaS Customer Churn Prediction — Synthetic Event Logs
+This project builds an end-to-end churn prediction system for a SaaS product,
+using synthetic but production-like event telemetry.
 
-This project builds an end-to-end **SaaS churn prediction pipeline** using **production-like synthetic data**.
-The goal is to demonstrate realistic data generation, ingestion, validation, and sanity checking before moving into EDA, feature engineering, modeling, explainability, and deployment.
+The focus is not just prediction accuracy, but:
 
-This repository intentionally avoids toy CSV datasets and instead simulates a real-world data ecosystem including:
+- interpretable signals
+- business actionability
+- deployable architecture
 
-- **User Lifecycles:** Signups, plan types, and organizational metadata.
-- **Product Telemetry:** High-volume event logs (clicks, feature usage, sessions).
-- **Financial Logs:** Subscription billing cycles and payment failures.
-- **Business Logic:** Deterministic and behavior-driven churn labeling.
+---
+
+## Problem Statement
+
+Predict whether a customer will churn in the next 30 days based on
+usage behavior, feature adoption, and payment signals.
+
+---
+
+## Data
+
+Synthetic SaaS data was generated to mimic real production telemetry:
+
+- user metadata
+- event-level usage logs
+- payment history
+- churn labels based on inactivity and payment failures
+
+---
+
+## Approach
+
+1. Exploratory Data Analysis (EDA)
+2. Feature Engineering (recency, frequency, adoption, payment risk)
+3. Baseline Model (Logistic Regression)
+4. Tree Model (LightGBM)
+5. Explainability (SHAP)
+6. Business Impact & ROI Estimation
+7. Deployment (FastAPI + Streamlit)
+
+---
+
+## Results
+
+- LightGBM outperformed baseline models on ROC-AUC and Average Precision
+- Key churn drivers aligned with behavioral decay and payment friction
+- Targeted intervention showed positive expected ROI under conservative assumptions
 
 ---
 
@@ -21,14 +57,25 @@ saas-churn-project/
 │   ├── raw/                # Generated raw data
 │   └── processed/          # Validated canonical datasets
 ├── src/
+│   ├── __init__.py
+│   ├── api.py
+│   ├── schema.py
+│   ├── train.py
 │   ├── generate_synthetic_saas.py
 │   └── ingest_and_validate.py
 ├── notebooks/
 │   └── 00_sanity_check.ipynb
+|   ├── 01_EDA.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_modeling.ipynb
+│   └── sample_payload.ipynb
+├── demo/
+│   └── app.py
+├── models/
+│   └── churn_model.pkl
 ├── requirements.txt
 └── README.md
 ```
-
 
 ### 1. Create and activate virtual environment
 
@@ -39,7 +86,6 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-
 **Linux / macOS:**
 
 ```
@@ -47,13 +93,11 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-
 ### 2. Install dependencies
 
 ```
 pip install -r requirements.txt
 ```
-
 
 ## Step 1 — Synthetic Data Generation
 
@@ -107,3 +151,36 @@ After processing, open `notebooks/00_sanity_check.ipynb` to verify:
 * Class balance (churn rate %).
 * Event distribution per user.
 * Missing value analysis.
+
+## Feature Engineering Summary
+
+Features were constructed from pre-cutoff telemetry to avoid leakage.
+
+Categories:
+
+- Engagement: recency, frequency, intensity
+- Product adoption: binary feature usage
+- Revenue risk: payment failures and delays
+- Static context: plan, org size, pricing
+
+These features are designed to be both predictive and actionable.
+
+## Demo
+
+1. Train model:
+
+   ```
+   python src/train.py
+   ```
+2. Start API:
+
+   ```
+   uvicorn src.api:app --reload
+   ```
+3. Launch UI:
+
+   ```
+   streamlit run demo/app.py
+   ```
+
+The demo allows interactive churn prediction for a single customer profile.

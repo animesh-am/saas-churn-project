@@ -1,0 +1,20 @@
+{
+  "plan": "starter",
+  "country": "UK",
+  "org_size": "solo",
+  "monthly_price": 10.0,
+  "total_events": 38,
+  "events_last_7d": 0.0,
+  "events_last_30d": 0.0,
+  "events_last_90d": 0.0,
+  "days_since_last_event": 211,
+  "avg_session_length": 13.909090909090908,
+  "used_analytics_view": 1,
+  "used_api_call": 1,
+  "used_create_project": 1,
+  "used_download": 1,
+  "used_share": 1,
+  "used_upload": 1,
+  "payment_failures_90d": 0.0,
+  "days_since_last_payment": 20
+}
